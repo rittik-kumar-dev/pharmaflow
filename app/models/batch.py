@@ -7,7 +7,7 @@ from app.database.session import Base
 
 if TYPE_CHECKING:
     from app.models.medicine import Medicine
-
+    from app.models.sale_item import SaleItem
 
 class Batch(Base):
     __tablename__ = "batches"
@@ -31,3 +31,6 @@ class Batch(Base):
     )
 
     medicine: Mapped["Medicine"] = relationship(back_populates="batches")
+    sale_items: Mapped[list["SaleItem"]] = relationship(
+    back_populates="batch"
+)

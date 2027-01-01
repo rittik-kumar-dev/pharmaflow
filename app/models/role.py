@@ -5,5 +5,5 @@ class Role(Base):
     __tablename__='roles'
 
     id : Mapped[int]=mapped_column(primary_key=True)
-    name:Mapped[Str]=mapped_column(String(50),unique=True,nullable=False)
+    name:Mapped[str]=mapped_column(String(50),unique=True,nullable=False)
     users: Mapped[list["User"]] = relationship(back_populates="role")

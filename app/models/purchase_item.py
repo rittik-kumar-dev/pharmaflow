@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 class PurchaseItem(Base):
     __tablename__ = "purchase_items"
     __table_args__ = (
-        UniqueConstraint("purchase_id", "batch_id", name="uq_purchase_items_purchase_batch"),
+        UniqueConstraint( "batch_id", name="uq_purchase_items_purchase_batch"),
         CheckConstraint("quantity > 0", name="ck_purchase_items_quantity_positive"),
         CheckConstraint("unit_cost > 0", name="ck_purchase_items_unit_cost_positive"),
     )

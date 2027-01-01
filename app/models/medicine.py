@@ -7,8 +7,6 @@ from app.database.session import Base
 
 if TYPE_CHECKING:
     from app.models.category import Category
-
-if TYPE_CHECKING:
     from app.models.batch import Batch
 
 
