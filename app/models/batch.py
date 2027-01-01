@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 class Batch(Base):
     __tablename__ = "batches"
     __table_args__ = (
-        UniqueConstraint("medicine_id", "batch_number", name="uq_batches_medicine_batch_number"),
+        
         CheckConstraint("quantity_available >= 0", name="ck_batches_quantity_available_non_negative"),
     )
 
