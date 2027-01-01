@@ -8,6 +8,9 @@ from app.database.session import Base
 if TYPE_CHECKING:
     from app.models.category import Category
 
+if TYPE_CHECKING:
+    from app.models.batch import Batch
+
 
 class Medicine(Base):
     __tablename__ = "medicines"
@@ -34,3 +37,6 @@ class Medicine(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
     category: Mapped["Category"] = relationship(back_populates="medicines")
+    batches: Mapped[list["Batch"]] = relationship(
+    back_populates="medicine"
+)
