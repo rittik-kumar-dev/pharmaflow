@@ -6,7 +6,7 @@ def seed_roles():
     try:
         roles=["admin","staff"]
         for role_name in roles:
-            existing_role=db.query(Role).filter(Role.name==role_name.lower()).first()
+            existing_role=db.query(Role).filter(func.lower(Role.name)==role_name.lower()).first()
             if existing_role:
                 print(f"{role_name} already exists")
                 continue    

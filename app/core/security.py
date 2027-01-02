@@ -1,0 +1,10 @@
+from pwdlib import PasswordHash
+password_hash=PasswordHash.recommended()
+def hash_password(plain_password:str)->str:
+    hashed_password=password_hash.hash(plain_password)
+    return hashed_password
+
+def password_verify(plain_password:str,hashed_password:str)->bool:
+    verification=password_hash.verify(plain_password,hashed_password)
+    return verification
+    
